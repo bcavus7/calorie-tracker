@@ -6,7 +6,43 @@ const foodList = document.querySelector<HTMLUListElement>('#food-list')!
 const dailyTotal = document.querySelector<HTMLOutputElement>('#daily-total')!
 
 type FoodEntry = { name: string; calories: number }
+const savedFoodList = document.querySelector<HTMLUListElement>('#saved-food-list')!
+const savedFoodsKey = 'calorie-tracker:saved-foods'
+const savedFoods: FoodEntry[] = JSON.parse(localStorage.getItem(savedFoodsKey) ?? '[]')
 
+function renderSavedFoods() {
+  savedFoodList.replaceChildren()
+
+  if (savedFoods.length === 0) {
+    const empty = document.createElement('li')
+    empty.textContent = 'No saved foods yet.'
+    savedFoodList.append(empty)
+    return
+  }
+
+  for (const [index, food] of savedFoods.entries()) {
+    const item = document.createElement('li')
+    item.textContent = `${food.name} (${food.calories} kcal)`
+const addButton = document.createElement('button')
+addButton.type = 'button'
+addButton.textContent = 'Add to log'
+addButton.addEventListener('click', () => {
+  entries.push({ ...food })
+  localStorage.setItem(storageKey, JSON.stringify(entries))
+  render()
+})
+const removeButton = document.createElement('button')
+removeButton.type = 'button'
+removeButton.textContent = 'Remove from saved'
+removeButton.addEventListener('click', () => {
+  savedFoods.splice(index, 1)
+  localStorage.setItem(savedFoodsKey, JSON.stringify(savedFoods))
+  renderSavedFoods()
+})
+item.append(' ', addButton, ' ', removeButton)
+    savedFoodList.append(item)
+  }
+}
 const dateInput = document.querySelector<HTMLInputElement>('#log-date')!
 const today = new Date()
 const month = String(today.getMonth() + 1).padStart(2, '0')
@@ -48,7 +84,21 @@ editButton.addEventListener('click', () => {
   submitButton.textContent = 'Save changes'
   foodInput.focus()
 })
-item.append(' ', editButton, ' ', deleteButton)
+const saveButton = document.createElement('button')
+saveButton.type = 'button'
+saveButton.textContent = 'Save food'
+saveButton.addEventListener('click', () => {
+  const alreadySaved = savedFoods.some(
+    food => food.name.toLowerCase() === entry.name.toLowerCase()
+      && food.calories === entry.calories,
+  )
+  if (alreadySaved) return
+
+  savedFoods.push({ ...entry })
+  localStorage.setItem(savedFoodsKey, JSON.stringify(savedFoods))
+  renderSavedFoods()
+})
+item.append(' ', editButton, ' ', deleteButton, ' ', saveButton)
     foodList.append(item)
   }
   dailyTotal.value = String(entries.reduce((sum, entry) => sum + entry.calories, 0))
@@ -61,12 +111,18 @@ form.addEventListener('submit', (event) => {
   if (!name || !Number.isInteger(calories) || calories < 0) return
 
   if (editing) {
-  editing.name = name
-  editing.calories = calories
-} else {
-  entries.push({ name, calories })
-}
+    editing.name = name
+    editing.calories = calories
+  } else {
+    entries.push({ name, calories })
+  }
+
   localStorage.setItem(storageKey, JSON.stringify(entries))
+  render()
+  resetForm()
+  foodInput.focus()
+})
+
 dateInput.addEventListener('change', () => {
   if (!dateInput.value) {
     dateInput.value = selectedDate
@@ -80,9 +136,6 @@ dateInput.addEventListener('change', () => {
   resetForm()
   render()
 })
-  render()
-  resetForm()
-  foodInput.focus()
-})
 
 render()
+renderSavedFoods()
