@@ -47,3 +47,40 @@ button[type="submit"] {
   border-bottom: 1px solid #c9d8d0;
   overflow-wrap: anywhere;
 }
+.tracker-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.saved-foods {
+  padding: 16px;
+  background: white;
+  border: 1px solid #c9d8d0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.saved-foods h2 {
+  margin-top: 0;
+}
+
+#saved-food-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#saved-food-list li + li {
+  margin-top: 12px;
+}
+
+@media (min-width: 760px) {
+  body {
+    max-width: 960px;
+  }
+
+  .tracker-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+}

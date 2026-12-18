@@ -5,31 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calorie Tracker</title>
 </head>
-<script type="module" src="/src/main.ts"></script>
 <body>
   <main>
     <h1>Calorie Tracker</h1>
-	<label for="log-date">Log date</label>
-	<input type="date" id="log-date" required>
+    <label for="log-date">Log date</label>
+    <input type="date" id="log-date" required>
     <p>Daily total: <output id="daily-total">0</output> kcal</p>
 
-    <form id="food-form">
-      <label for="food-name">Food</label>
-      <input id="food-name" type="text" required>
+    <div class="tracker-layout">
+      <div class="tracker-log">
+        <form id="food-form">
+          <label for="food-name">Food</label>
+          <input id="food-name" type="text" required>
 
-      <label for="calories">Calories</label>
-      <input id="calories" type="number" min="0" step="1" required>
+          <label for="calories">Calories</label>
+          <input id="calories" type="number" min="0" step="1" required>
 
-      <button type="submit">Add food</button>
-    </form>
-<section aria-labelledby="saved-foods-heading">
-  <h2 id="saved-foods-heading">Saved Foods</h2>
-  <ul id="saved-food-list">
-    <li>No saved foods yet.</li>
-  </ul>
-</section>
-    <h2>Food log</h2>
-    <ul id="food-list"></ul>
+          <button type="submit">Add food</button>
+        </form>
+
+        <h2>Food log</h2>
+        <ul id="food-list"></ul>
+      </div>
+
+      <section class="saved-foods" aria-labelledby="saved-foods-heading">
+        <h2 id="saved-foods-heading">Saved Foods</h2>
+        <ul id="saved-food-list">
+          <li>No saved foods yet.</li>
+        </ul>
+      </section>
+    </div>
   </main>
+
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

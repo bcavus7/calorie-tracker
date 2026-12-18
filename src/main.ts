@@ -25,7 +25,7 @@ function renderSavedFoods() {
     item.textContent = `${food.name} (${food.calories} kcal)`
 const addButton = document.createElement('button')
 addButton.type = 'button'
-addButton.textContent = 'Add to log'
+addButton.textContent = 'Add'
 addButton.addEventListener('click', () => {
   entries.push({ ...food })
   localStorage.setItem(storageKey, JSON.stringify(entries))
@@ -33,7 +33,7 @@ addButton.addEventListener('click', () => {
 })
 const removeButton = document.createElement('button')
 removeButton.type = 'button'
-removeButton.textContent = 'Remove from saved'
+removeButton.textContent = 'Remove'
 removeButton.addEventListener('click', () => {
   savedFoods.splice(index, 1)
   localStorage.setItem(savedFoodsKey, JSON.stringify(savedFoods))
