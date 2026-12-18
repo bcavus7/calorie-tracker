@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: system-ui, sans-serif;
+  background: #f4f7f5;
+  color: #172b22;
+}
+
+#daily-total {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #c9d8d0;
+  border-radius: 12px;
+}
+
+input, button {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #869b90;
+  border-radius: 6px;
+}
+
+button { cursor: pointer; }
+
+button[type="submit"] {
+  background: #176249;
+  color: white;
+}
+
+#food-list {
+  list-style: none;
+  padding: 0;
+}
+
+#food-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #c9d8d0;
+  overflow-wrap: anywhere;
+}
